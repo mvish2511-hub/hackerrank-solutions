@@ -7,6 +7,12 @@
 -- Language    db2
 -- Status      Accepted
 -- Submitted   2026-12-11, 10:03 p.m.
+-- Technique   select-where-clause
+-- Time        O(N)
+-- Space       O(1)
+-- Insight     The query filters the CITY table to return all columns for the row matching the specific ID value of 1661.
+-- Interview   Before: "How do I retrieve a specific record by its primary key?" After: "You use the SELECT * FROM table WHERE ID = value syntax, which performs an O(N) linear scan to locate the unique record with ID 1661."
+-- Pitfalls    (1) Failing to include the asterisk to select all columns as required by the problem statement.  (2) Incorrectly specifying the table name or the ID value which leads to an empty result set.
 -- ──────────────────────────────────────────────────
 
 
