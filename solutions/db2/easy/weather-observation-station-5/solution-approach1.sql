@@ -7,6 +7,12 @@
 -- Language    db2
 -- Status      Accepted
 -- Submitted   2026-12-12, 10:39 a.m.
+-- Technique   order-by-length-and-alphabetical
+-- Time        O(N log N)
+-- Space       O(N)
+-- Insight     The query sorts the city names by length and then lexicographically to isolate the first record for both the minimum and maximum length constraints.
+-- Interview   Before: "How would you find the shortest and longest city names?" After: "I use two separate queries with ORDER BY on length and city name, limiting to one result each. This achieves O(N log N) time complexity, ensuring the alphabetical tie-breaking rule is satisfied for both extremes."
+-- Pitfalls    (1) Failing to include the secondary alphabetical sort order, which causes incorrect results when multiple cities share the same minimum or maximum length.  (2) Assuming a single query is required when the problem statement explicitly allows two separate queries.
 -- ──────────────────────────────────────────────────
 
 
