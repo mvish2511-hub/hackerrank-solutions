@@ -7,6 +7,12 @@
 -- Language    db2
 -- Status      Accepted
 -- Submitted   2026-12-19, 09:23 p.m.
+-- Technique   distinct-substring-filtering
+-- Time        O(N)
+-- Space       O(N)
+-- Insight     The query filters unique city names by extracting the first character and excluding those matching any vowel in the set.
+-- Interview   Before: "How do I filter rows based on the first character?" After: "Use SUBSTR to isolate the first character and NOT IN to exclude vowels, ensuring O(N) time complexity to scan the table and DISTINCT to handle duplicates."
+-- Pitfalls    (1) Failing to use DISTINCT results in duplicate city names, violating the problem requirement.  (2) Neglecting the LOWER function causes the query to miss uppercase vowels at the start of city names.
 -- ──────────────────────────────────────────────────
 
 
