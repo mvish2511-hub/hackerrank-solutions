@@ -7,6 +7,12 @@
 -- Language    db2
 -- Status      Accepted
 -- Submitted   2026-12-19, 09:14 p.m.
+-- Technique   distinct-substring-vowel-filter
+-- Time        O(N)
+-- Space       O(N)
+-- Insight     The query extracts the final character of each city name using SUBSTR and filters for vowels while ensuring uniqueness via the DISTINCT keyword.
+-- Interview   Before: "How would you filter unique city names ending in vowels?" After: "I use DISTINCT with a SUBSTR filter on the last character, resulting in O(N) time complexity where N is the number of rows in the STATION table."
+-- Pitfalls    (1) Failing to use DISTINCT results in duplicate city names, violating the problem requirement.  (2) Using an incorrect length parameter in SUBSTR may return the wrong character or an empty string if the index is out of bounds.
 -- ──────────────────────────────────────────────────
 
 
