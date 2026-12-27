@@ -7,6 +7,11 @@
 // Language    java
 // Status      Accepted
 // Submitted   2026-12-27, 04:05 p.m.
+// Technique   try-catch-primitive-range-check
+// Time        O(T)
+// Space       O(1)
+// Insight     The implementation uses a try-catch block to handle inputs exceeding the long primitive range, while sequentially validating the input against the defined bounds of byte, short, int, and long.
+// Pitfalls    (1) Failing to use the 'l' suffix for the long constant 9223372036854775807 causes a compilation error due to integer overflow.  (2) Using nextLong() without a try-catch block causes the program to crash when encountering inputs larger than the 64-bit signed integer limit.  (3) Incorrectly ordering the print statements violates the requirement to list data types by size.
 // ──────────────────────────────────────────────────
 
 import java.util.*;
