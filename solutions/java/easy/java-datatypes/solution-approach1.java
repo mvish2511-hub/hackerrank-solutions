@@ -7,6 +7,12 @@
 // Language    java
 // Status      Accepted
 // Submitted   2026-12-27, 04:04 p.m.
+// Technique   try-catch-primitive-range-check
+// Time        O(T)
+// Space       O(1)
+// Insight     The implementation uses a try-catch block to handle inputs exceeding the long primitive range, while checking each integer type's signed bounds sequentially to determine compatibility.
+// Interview   Before: "How do I check if a number fits in multiple Java types?" After: "Use sequential range checks for byte, short, int, and long. Since inputs can exceed long, wrap the input in a try-catch block to handle exceptions in O(T) time, ensuring we catch values that cannot be fitted anywhere."
+// Pitfalls    (1) Failing to use the 'l' suffix on the long literal constant for the lower bound, which causes a compilation error.  (2) Incorrectly assuming that catching an exception is only for non-numeric input rather than overflow beyond the long type.  (3) Ordering the print statements incorrectly, as the problem requires outputting types in increasing order of size.
 // ──────────────────────────────────────────────────
 
 import java.util.*;
